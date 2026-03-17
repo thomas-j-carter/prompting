@@ -1,3 +1,5 @@
+## FILE `docs/README.md`
+
 # Documentation
 
 This repository maintains **two coordinated documentation sets**:
@@ -79,3 +81,108 @@ docs/
     ├── reference/
     └── setup/
 ```
+
+---
+
+## What Goes in `docs/dev/`
+
+Use `docs/dev/` for canonical documentation such as:
+
+* product vision
+* user stories
+* personas
+* requirements
+* domain model
+* state machines
+* permissions model
+* security architecture
+* backend architecture
+* frontend architecture
+* ADRs
+* testing strategy
+* deployment architecture
+* environment/reference documentation
+
+This is the stable documentation corpus that should describe the actual intended system.
+
+---
+
+## What Goes in `docs/ai/`
+
+Use `docs/ai/` for AI-operational materials such as:
+
+* implementation prompts
+* AI rules and guardrails
+* task files
+* implementation order
+* current context packs
+* handoff notes
+* progress ledgers
+* repo summaries
+* AI-oriented tutorials
+* build instructions specifically written for AI continuation
+
+This set may summarize or operationalize `docs/dev/`, but it should not become a shadow source of product truth.
+
+---
+
+## File Placement Rule
+
+When creating a new document, ask:
+
+### Is this defining the product/system/project itself?
+
+Put it in `docs/dev/`.
+
+### Is this helping an AI agent work on the repo?
+
+Put it in `docs/ai/`.
+
+### Is this a repo-wide documentation policy or taxonomy file?
+
+Put it directly under `docs/`.
+
+---
+
+## Practical Rule of Thumb
+
+If a document answers:
+
+* “What is this system?”
+* “How should this work?”
+* “What decision did we make?”
+* “What architecture are we building?”
+* “What are the system invariants?”
+
+then it belongs in **DOC_SET_DEV**.
+
+If a document answers:
+
+* “How should the AI continue from here?”
+* “What should the AI build next?”
+* “What files should the AI generate?”
+* “How should the AI interpret the repo?”
+* “What implementation prompt should the AI use?”
+
+then it belongs in **DOC_SET_AI**.
+
+---
+
+## Documentation Governance
+
+All documentation in this repository is governed by:
+
+* `docs/DOCUMENTATION_GOVERNANCE.md`
+
+Read that file before introducing new doc categories, moving documentation, or creating AI-operational documents that summarize canonical project truth.
+
+---
+
+## Summary
+
+This repo uses a deliberate two-set documentation model:
+
+* `docs/dev/` defines the system
+* `docs/ai/` helps AI work on the system
+
+That distinction is what keeps the repository understandable, durable, and resistant to documentation drift.
