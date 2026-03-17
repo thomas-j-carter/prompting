@@ -55,7 +55,7 @@ That rule is intentional and absolute unless a document is explicitly promoted f
 
 ---
 
-## Recommended Top-Level Structure
+## Top-Level Structure
 
 ```text
 docs/
@@ -86,6 +86,8 @@ docs/
 
 ## What Goes in `docs/dev/`
 
+This is a stable documentation corpus that describes the actual intended system.
+
 Use `docs/dev/` for canonical documentation such as:
 
 * product vision
@@ -103,11 +105,11 @@ Use `docs/dev/` for canonical documentation such as:
 * deployment architecture
 * environment/reference documentation
 
-This is the stable documentation corpus that should describe the actual intended system.
-
 ---
 
 ## What Goes in `docs/ai/`
+
+This set summarizes or operationalizes `docs/dev/`, but it should not become a shadow source of product truth.
 
 Use `docs/ai/` for AI-operational materials such as:
 
@@ -121,8 +123,6 @@ Use `docs/ai/` for AI-operational materials such as:
 * repo summaries
 * AI-oriented tutorials
 * build instructions specifically written for AI continuation
-
-This set may summarize or operationalize `docs/dev/`, but it should not become a shadow source of product truth.
 
 ---
 
@@ -174,7 +174,7 @@ All documentation in this repository is governed by:
 
 * `docs/DOCUMENTATION_GOVERNANCE.md`
 
-Read that file before introducing new doc categories, moving documentation, or creating AI-operational documents that summarize canonical project truth.
+Read that file before introducing any new doc categories, moving documentation, or creating AI-operational documents that summarize canonical project truth.
 
 ---
 
