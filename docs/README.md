@@ -1,47 +1,66 @@
-## FILE `docs/README.md`
+## Save as: `docs/README.md`
 
+````markdown
 # Documentation
 
-This repository maintains **two coordinated documentation sets**:
+This repository uses a two-set documentation model:
 
-- **DOC_SET_DEV**: the canonical human-facing documentation for the product, project, and system
-- **DOC_SET_AI**: the AI-operational documentation used to guide LLM-assisted planning, implementation, review, and handoff
+- **DOC_SET_DEV**: canonical project, product, and system truth
+- **DOC_SET_AI**: AI-operational planning, execution, and continuity materials
 
-These two sets serve different purposes and must not be confused.
+This distinction is mandatory.
 
 ---
 
-## Documentation Sets
+## Purpose
 
-### `docs/dev/` — DOC_SET_DEV
+The purpose of this documentation structure is to support a composable, repo-native framework for AI-assisted software delivery without allowing:
 
-This is the **canonical source of truth** for the project and product.
+- documentation drift
+- multiple conflicting sources of truth
+- AI-only knowledge silos
+- or “docs all the way down” without executable enforcement
 
-It contains the documentation that defines:
+---
 
-- what the product is
-- what the system must do
-- how the system is architected
-- what decisions have been made
-- how the system is tested, deployed, and operated
+## Top-Level Documentation Model
 
-If a developer, architect, reviewer, or future maintainer needs to know what the project actually is, they should trust `docs/dev/`.
+```text
+docs/
+├── README.md
+├── DOCUMENTATION_GOVERNANCE.md
+├── ai/
+└── dev/
+````
 
-### `docs/ai/` — DOC_SET_AI
+### `docs/dev/`
 
-This is the **AI-operational working set**.
+This is the canonical human-facing documentation corpus.
 
-It contains documents used to help an AI system:
+Use it for:
 
-- understand repo context
-- plan work
-- break work into tasks
-- continue implementation
-- perform handoff
-- follow repo-specific rules
-- preserve implementation continuity
+* product identity
+* requirements
+* architecture
+* ADRs
+* testing strategy
+* deployment model
+* reference and setup docs
+* framework specifications
 
-These documents are useful, but they are **not the authoritative source of product truth** unless explicitly promoted into `docs/dev/`.
+### `docs/ai/`
+
+This is the AI-operational documentation corpus.
+
+Use it for:
+
+* prompts
+* plans
+* tasks
+* handoff notes
+* progress ledgers
+* AI rules
+* continuity/context packs
 
 ---
 
@@ -49,140 +68,127 @@ These documents are useful, but they are **not the authoritative source of produ
 
 If `docs/ai/` and `docs/dev/` ever conflict:
 
-**`docs/dev/` wins.**
+**`docs/dev/` is authoritative.**
 
-That rule is intentional and absolute unless a document is explicitly promoted from AI-operational status into canonical developer/project status.
+That rule is intentional and non-negotiable unless a canonical promotion decision is made.
 
 ---
 
-## Top-Level Structure
+## Relationship to `.framework/`
+
+The repository also includes a machine-readable framework layer:
 
 ```text
-docs/
-├── README.md
-├── DOCUMENTATION_GOVERNANCE.md
-├── ai/
-│   ├── README.md
-│   ├── context/
-│   ├── prompts/
-│   ├── tasks/
-│   ├── plans/
-│   ├── handoff/
-│   ├── progress/
-│   ├── rules/
-│   └── tutorial/
-└── dev/
-    ├── README.md
-    ├── requirements/
-    ├── architecture/
-    ├── adr/
-    ├── testing/
-    ├── deployment/
-    ├── reference/
-    └── setup/
+.framework/
 ```
 
----
+That directory contains structured state and manifest files used by:
 
-## What Goes in `docs/dev/`
+* loaders
+* validators
+* module resolution
+* context compilation
+* runtime state tracking
 
-This is a stable documentation corpus that describes the actual intended system.
+The relationship is:
 
-Use `docs/dev/` for canonical documentation such as:
+* `docs/dev/` = canonical human/system truth
+* `docs/ai/` = AI-operational derived guidance
+* `.framework/` = machine-readable execution layer
 
-* product vision
-* user stories
-* personas
-* requirements
-* domain model
-* state machines
-* permissions model
-* security architecture
-* backend architecture
-* frontend architecture
-* ADRs
-* testing strategy
-* deployment architecture
-* environment/reference documentation
+These three layers work together.
 
 ---
 
-## What Goes in `docs/ai/`
+## Relationship to `schemas/`
 
-This set summarizes or operationalizes `docs/dev/`, but it should not become a shadow source of product truth.
+The `schemas/` directory contains JSON Schemas that make the framework executable and validateable.
 
-Use `docs/ai/` for AI-operational materials such as:
+These schemas define the shape of:
 
-* implementation prompts
-* AI rules and guardrails
-* task files
-* implementation order
-* current context packs
-* handoff notes
-* progress ledgers
-* repo summaries
-* AI-oriented tutorials
-* build instructions specifically written for AI continuation
+* kernel config
+* module manifests
+* project packs
+* runtime state
+* context profiles
+* compiled context outputs
 
 ---
 
-## File Placement Rule
+## Relationship to `modules/`
 
-When creating a new document, ask:
+The `modules/` directory contains composable methodology and capability packs that can extend the framework in controlled ways.
 
-### Is this defining the product/system/project itself?
+Examples:
 
-Put it in `docs/dev/`.
+* TDD
+* BDD
+* DDD
+* API-first
+* event-driven
+* web-app conventions
 
-### Is this helping an AI agent work on the repo?
+Modules may contribute:
 
-Put it in `docs/ai/`.
+* docs
+* prompts
+* rules
+* templates
+* structured manifests
 
-### Is this a repo-wide documentation policy or taxonomy file?
-
-Put it directly under `docs/`.
-
----
-
-## Practical Rule of Thumb
-
-If a document answers:
-
-* “What is this system?”
-* “How should this work?”
-* “What decision did we make?”
-* “What architecture are we building?”
-* “What are the system invariants?”
-
-then it belongs in **DOC_SET_DEV**.
-
-If a document answers:
-
-* “How should the AI continue from here?”
-* “What should the AI build next?”
-* “What files should the AI generate?”
-* “How should the AI interpret the repo?”
-* “What implementation prompt should the AI use?”
-
-then it belongs in **DOC_SET_AI**.
+But module behavior is governed by the kernel and validated through schemas and scripts.
 
 ---
 
-## Documentation Governance
+## Relationship to `examples/`
 
-All documentation in this repository is governed by:
+The `examples/` directory contains reference implementations that prove the framework can work on real projects.
+
+The primary v1 reference implementation is:
+
+* `examples/ardtire-society-civic-digital-governance-system/`
+
+---
+
+## Key Rule
+
+This repository is **not** intended to become a pile of markdown files with no execution model.
+
+Accordingly, every major documentation concern must eventually connect to one or more of:
+
+* a schema
+* a manifest
+* a validator
+* a loader
+* a compiler
+* a scaffold
+* a test
+* a reference implementation
+
+That is how the repository avoids becoming “docs all the way down.”
+
+---
+
+## Governance
+
+Documentation placement, canonicality, promotion, and conflict rules are governed by:
 
 * `docs/DOCUMENTATION_GOVERNANCE.md`
 
-Read that file before introducing any new doc categories, moving documentation, or creating AI-operational documents that summarize canonical project truth.
+Read that file before introducing new documentation categories or changing the authority model.
 
 ---
 
 ## Summary
 
-This repo uses a deliberate two-set documentation model:
+This repository treats documentation as part of a larger system:
 
-* `docs/dev/` defines the system
-* `docs/ai/` helps AI work on the system
+* canonical truth in `docs/dev/`
+* AI-operational guidance in `docs/ai/`
+* machine-readable state in `.framework/`
+* executable contracts in `schemas/`
+* composable extensions in `modules/`
+* proof through `examples/`
 
-That distinction is what keeps the repository understandable, durable, and resistant to documentation drift.
+That is the documentation model for the framework.
+

@@ -1,5 +1,6 @@
-## FILE: `docs/dev/README.md`
+## Save as: `docs/dev/README.md`
 
+```markdown
 # DOC_SET_DEV
 
 This directory contains the **canonical human-facing documentation corpus** for the project.

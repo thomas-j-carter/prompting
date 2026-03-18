@@ -1,5 +1,6 @@
-## FILE: `docs/ai/README.md`
+## Save as: `docs/ai/README.md`
 
+```markdown
 # DOC_SET_AI
 
 This directory contains the **AI-operational documentation corpus** for the repository.
@@ -245,3 +246,6 @@ It is valuable, but it is not the canonical source of system truth.
 
 That role belongs to `docs/dev/`.
 
+````
+
+---

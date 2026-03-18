@@ -1,0 +1,11 @@
+{
+  "name": "ardtire-governance-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "validate:repo": "python tools/repo-validator/validate_repo.py",
+    "compile:context": "python tools/context-compiler/compile_context.py",
+    "codegen:gov-client": "bash tools/codegen/generate-client.sh"
+  }
+}

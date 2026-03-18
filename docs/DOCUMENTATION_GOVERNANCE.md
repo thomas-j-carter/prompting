@@ -1,29 +1,36 @@
-## FILE: `docs/DOCUMENTATION_GOVERNANCE.md`
+## Save as: `docs/DOCUMENTATION_GOVERNANCE.md`
 
+```markdown
 # Documentation Governance
 
 ## Purpose
 
-This document defines the documentation governance policy for this repository.
+This document defines the documentation governance model for the repository.
 
-Its purpose is to establish:
+Its purpose is to ensure that the framework remains:
 
-- the documentation taxonomy
-- the distinction between canonical and non-canonical documentation
-- file placement rules
-- naming and versioning conventions
-- authority precedence
-- anti-drift rules
-- promotion rules between documentation sets
+- coherent
+- canonical
+- machine-compatible
+- AI-usable
+- developer-trustworthy
+- and resistant to authority drift
+
+This policy governs:
+
+- documentation taxonomy
+- authority hierarchy
+- promotion rules
+- placement rules
+- duplication rules
+- conflict resolution
 - and maintenance expectations
-
-This policy exists so that the repository can support both human-driven and AI-assisted development without losing clarity or creating conflicting sources of truth.
 
 ---
 
 # 1. Documentation Sets
 
-This repository uses **two coordinated documentation sets**.
+The repository uses two primary documentation sets.
 
 ## 1.1 DOC_SET_DEV
 
@@ -33,19 +40,9 @@ Location:
 
 Purpose:
 
-- canonical human-facing documentation for the product, project, and system
+- canonical human-facing documentation for the framework and the systems built with it
 
-Examples:
-
-- requirements
-- architecture
-- ADRs
-- testing strategy
-- deployment architecture
-- environment/reference documentation
-- setup guidance
-
-This set is the authoritative description of the real system.
+This is where actual product/system/project truth belongs.
 
 ## 1.2 DOC_SET_AI
 
@@ -55,392 +52,239 @@ Location:
 
 Purpose:
 
-- AI-operational documentation used to guide planning, implementation, continuation, review, and handoff
+- AI-operational guidance for planning, implementation, review, handoff, and continuation
 
-Examples:
-
-- prompts
-- task files
-- implementation order
-- handoff notes
-- progress logs
-- context packs
-- AI rules
-
-This set is operational and derived unless explicitly promoted.
+This set is derived and operational unless explicitly promoted.
 
 ---
 
 # 2. Authority Hierarchy
 
-The authority hierarchy is:
+The authority order is:
 
 1. `docs/DOCUMENTATION_GOVERNANCE.md`
-2. `docs/dev/` canonical documentation
-3. `docs/ai/` derived operational documentation
+2. `docs/dev/`
+3. `.framework/` structured execution state, as interpreted through canonical DEV docs and schemas
+4. `docs/ai/`
 
 In plain terms:
 
-- repo-wide documentation governance rules apply to all docs
-- canonical project/system truth lives in `docs/dev/`
-- `docs/ai/` may summarize or operationalize canonical truth, but does not outrank it
+- governance rules govern everything
+- DEV docs define the intended system
+- structured machine state must not contradict canonical DEV truth
+- AI docs are useful but non-canonical by default
 
 ---
 
 # 3. Conflict Rule
 
-If `docs/ai/` and `docs/dev/` conflict:
+If `docs/ai/` conflicts with `docs/dev/`:
 
-**`docs/dev/` is authoritative.**
+**`docs/dev/` wins.**
 
-This rule is absolute unless a document has been explicitly promoted from `docs/ai/` into `docs/dev/`.
+If `.framework/` state appears to conflict with `docs/dev/`, that is treated as a repo consistency error that must be resolved.
 
 ---
 
 # 4. Canonicality Rule
 
-No project-defining truth may exist only in `docs/ai/`.
+No real project or framework truth may exist only in `docs/ai/`.
 
-If a document defines something real about the product or system, it must eventually exist in `docs/dev/`.
+If a document defines something materially real about:
 
-This includes, but is not limited to:
+- the kernel
+- the module contract
+- the project pack
+- the runtime state model
+- the architecture
+- the requirements
+- the scoring rubric
+- the reference implementation
 
-- membership rules
-- proposal lifecycle
-- state machines
-- permissions model
-- architecture boundaries
-- security model
-- deployment architecture
-- testing expectations
-- domain invariants
-
----
-
-# 5. Placement Rules
-
-## 5.1 Put a file in `docs/dev/` if it answers:
-
-- What is the system?
-- What must it do?
-- How does it work?
-- What are the requirements?
-- What architecture are we building?
-- What engineering decisions are authoritative?
-- What is the canonical workflow or state model?
-
-## 5.2 Put a file in `docs/ai/` if it answers:
-
-- How should the AI continue from here?
-- What should be implemented next?
-- What implementation prompt should be used?
-- What context does the AI need?
-- What tasks remain?
-- What handoff or progress record is needed?
-
-## 5.3 Put a file directly under `docs/` if it is:
-
-- a repo-wide docs index
-- a repo-wide documentation policy
-- a taxonomy/governance file affecting both DEV and AI sets
+then it must exist in `docs/dev/`.
 
 ---
 
-# 6. Canonical Subtree Definitions
+# 5. Placement Rule
 
-## 6.1 `docs/dev/requirements/`
+## Put files in `docs/dev/` if they define:
+- what the framework is
+- what the system is
+- what must be true
+- what architecture is intended
+- what the requirements are
+- what the rules are
 
-Use for deep source-of-truth specification documents.
+## Put files in `docs/ai/` if they define:
+- how the AI should continue
+- what the AI should do next
+- how a current task is sequenced
+- how a handoff should occur
+- how prompts should be applied
 
-Examples:
+## Put structured machine state in `.framework/` if it must be:
+- parsed
+- validated
+- compiled
+- loaded deterministically
+- enforced by code
 
-- vision
-- personas
-- user stories
-- product principles
-- MVP scope
-- information architecture
-- state machines
-- permissions matrix
-- domain model
-- workflow sequences
-- API surface
-- event model
-- schema blueprint
-
-## 6.2 `docs/dev/architecture/`
-
-Use for implementation-facing architecture documents.
-
-Examples:
-
-- backend architecture
-- frontend architecture
-- service boundaries
-- security architecture
-- authorization model
-- trust boundaries
-- module responsibilities
-- integration architecture
-- observability architecture
-
-## 6.3 `docs/dev/adr/`
-
-Use for architecture decision records.
-
-## 6.4 `docs/dev/testing/`
-
-Use for testing strategy and QA-oriented documentation.
-
-## 6.5 `docs/dev/deployment/`
-
-Use for deployment and operations architecture.
-
-## 6.6 `docs/dev/reference/`
-
-Use for stable reference materials.
-
-## 6.7 `docs/dev/setup/`
-
-Use for local/dev environment setup guidance.
+## Put schemas in `schemas/` if they define:
+- machine-readable contracts
+- manifest formats
+- runtime state structures
+- compiled context structures
 
 ---
 
-# 7. AI-Operational Subtree Definitions
+# 6. Anti-“Docs All the Way Down” Rule
 
-## 7.1 `docs/ai/context/`
+A new framework concept is not considered complete merely because it has a Markdown document.
 
-Use for AI-readable project/repo context packs.
+A concept is considered implemented only when the appropriate combination of the following exists:
 
-## 7.2 `docs/ai/prompts/`
+- canonical doc
+- machine-readable manifest or state file
+- schema
+- loader
+- validator
+- compiler or scaffold if relevant
+- tests where relevant
+- reference-implementation evidence where relevant
 
-Use for prompt artifacts.
-
-## 7.3 `docs/ai/tasks/`
-
-Use for implementation task files.
-
-## 7.4 `docs/ai/plans/`
-
-Use for sequencing and milestone planning.
-
-## 7.5 `docs/ai/handoff/`
-
-Use for continuation and session handoff materials.
-
-## 7.6 `docs/ai/progress/`
-
-Use for progress ledgers and implementation status logs.
-
-## 7.7 `docs/ai/rules/`
-
-Use for AI operating constraints.
-
-## 7.8 `docs/ai/tutorial/`
-
-Use for AI-oriented tutorials and build procedures.
+This rule is central to the framework.
 
 ---
 
-# 8. File Naming Rules
+# 7. Promotion Rule
 
-## 8.1 DEV documents
+A document or concept may move from `docs/ai/` to `docs/dev/`, but only through explicit promotion.
 
-Use stable, project-facing names.
+Promotion requires:
 
-Examples:
-
-- `vision_v2.md`
-- `state_machines_v1.md`
-- `backend_architecture_v1.md`
-
-## 8.2 AI documents
-
-Use operational, workflow-facing names.
-
-Examples:
-
-- `MASTER_IMPLEMENTATION_PROMPT.md`
-- `CURRENT_TASK_WEB_APP.md`
-- `HANDOFF_CURRENT_STATE.md`
-- `IMPLEMENTATION_STATUS.md`
-
----
-
-# 9. Versioning Rules
-
-## 9.1 Use version suffixes deliberately
-
-Version suffixes such as `_v1` and `_v2` are appropriate when:
-
-- preserving named iterations
-- comparing alternative mature drafts
-- freezing specific versions intentionally
-
-## 9.2 Do not create unnecessary version sprawl
-
-Once a document has stabilized, prefer promoting it or replacing prior unstable drafts rather than creating endless suffix chains.
-
----
-
-# 10. Document Header Rules
-
-## 10.1 Recommended header for DEV documents
-
-DEV documents should ideally include:
-
-- title
-- purpose
-- scope
-- intended audience
-- version/status where useful
-
-## 10.2 Required-style guidance for AI documents
-
-AI documents should include a header that makes their status explicit.
-
-Recommended fields:
-
-- `Status: derived`
-- `Authority: non-canonical`
-- `Derived from: ...`
-- `Purpose: ...`
-- `Last updated: ...`
-
-This helps prevent ambiguity and future misuse.
-
----
-
-# 11. Promotion Rule
-
-A document or idea may move from `docs/ai/` to `docs/dev/`, but only by explicit promotion.
-
-Promotion means:
-
-1. the content has become important enough to define the real project
-2. the content is reviewed and considered stable enough to be canonical
-3. the content is rewritten or normalized as needed for human-facing clarity
+1. the content is important enough to define canonical truth
+2. the content is reviewed for clarity and stability
+3. the content is rewritten or normalized if necessary
 4. the canonical version is placed in `docs/dev/`
 
-A file should not quietly become canonical just because it exists in `docs/ai/`.
+AI documents do not become canonical merely by being useful.
 
 ---
 
-# 12. Derivation Rule
+# 8. Derivation Rule
 
-`docs/ai/` may derive from `docs/dev/` in the following ways:
+`docs/ai/` may derive from:
 
-- summarization
-- sequencing
-- task decomposition
-- prompt translation
-- continuity packs
-- implementation checklists
-- build-order planning
+- `docs/dev/`
+- `.framework/`
+- module manifests
+- runtime state
+- compiled contexts
 
-That is encouraged.
+But it may not silently redefine them.
 
-What is not allowed is silent redefinition of canonical system truth.
+AI documents should be treated as operational translations, not constitutional replacements.
 
 ---
 
-# 13. Anti-Drift Rules
+# 9. Duplication Rule
 
-To prevent documentation drift:
+Duplication is allowed only when the authority relationship is clear.
 
-## Rule 1
-If an AI document changes the intended behavior of the system, the canonical DEV document must be updated too.
+Example of good duplication:
+- canonical kernel spec in `docs/dev/framework/kernel_spec_v1.md`
+- AI task pack in `docs/ai/tasks/CURRENT_TASK_KERNEL.md`
 
-## Rule 2
-If a canonical DEV document changes, any AI-operational document derived from it should be reviewed for staleness.
-
-## Rule 3
-Do not maintain two independent canonical definitions of the same concept.
-
-## Rule 4
-Where possible, AI docs should cite the DEV docs they derive from.
-
-## Rule 5
-Duplicated material must have a clear authority relationship.
+Example of bad duplication:
+- two files in different places both pretending to be the authoritative kernel spec
 
 ---
 
-# 14. Duplicate-Topic Policy
+# 10. Required Header Convention for AI Docs
 
-Sometimes both `docs/dev/` and `docs/ai/` may contain documents about the same topic.
+AI-operational documents should include a header block like:
 
-That is acceptable only if the relationship is clear.
+```markdown
+Status: derived
+Authority: non-canonical
+Derived from:
+- docs/dev/...
+- .framework/...
+Purpose: ...
+Last updated: YYYY-MM-DD
+````
 
-Example:
-
-- `docs/dev/requirements/state_machines_v1.md` = canonical system lifecycle specification
-- `docs/ai/tasks/CURRENT_TASK_VOTING_IMPLEMENTATION.md` = AI work packet derived from that lifecycle specification
-
-This is healthy duplication because one is canonical and the other is operational.
-
-What is not acceptable is two files that both pretend to be the canonical lifecycle specification.
-
----
-
-# 15. ADR Rule
-
-Formal architecture decisions should live in `docs/dev/adr/`.
-
-If an AI session proposes a major architecture decision, it should not be treated as final until captured as:
-
-- an ADR
-- or an updated canonical architecture document in `docs/dev/`
+This header is strongly recommended for every AI-operational file.
 
 ---
 
-# 16. Review and Maintenance Rule
+# 11. Required Header Convention for DEV Docs
 
-Documentation should be maintained as part of system design, not as an afterthought.
+Canonical DEV docs should clearly state:
 
-The repository should periodically review:
+* title
+* purpose
+* scope
+* audience
+* version/status if useful
 
-- whether `docs/ai/` has become stale relative to `docs/dev/`
-- whether important truths still live only in AI-operational files
-- whether new categories need formal homes
-- whether documents should be promoted, archived, or consolidated
-
----
-
-# 17. Migration Rule
-
-When reorganizing docs:
-
-1. preserve canonicality
-2. preserve authority hierarchy
-3. avoid silent meaning changes during file moves
-4. keep redirects or notes where useful during transition
-5. prefer structural clarity over temporary convenience
+This keeps the DEV corpus readable and stable.
 
 ---
 
-# 18. Practical Governance Summary
+# 12. Machine-Readable Priority Rule
 
-The governing model is simple:
+When a concept has both:
 
-- `docs/dev/` defines the system
-- `docs/ai/` helps AI work on the system
-- `docs/ai/` may derive from `docs/dev/`
-- `docs/ai/` may not become the only home of product truth
-- if there is conflict, `docs/dev/` wins
+* a canonical narrative specification
+* and a machine-readable implementation contract
+
+both must remain aligned.
+
+Examples:
+
+* `docs/dev/framework/module_contract_v1.md`
+* `schemas/module_manifest.schema.json`
+
+If they diverge, the repo is in an invalid state and must be corrected.
 
 ---
 
-# 19. Final Rule
+# 13. Review Rule
 
-If a future contributor is unsure where a new document belongs, use this decision test:
+Changes to any of the following should trigger review of related artifacts:
 
-### Is it defining the real project or product?
-Put it in `docs/dev/`.
+* kernel spec
+* module contract
+* project-pack spec
+* runtime-state model
+* context-loading rules
+* compiler behavior
+* schema contracts
+* validators
+* reference implementation assumptions
 
-### Is it helping an AI continue work on the project?
-Put it in `docs/ai/`.
+This is especially important because the framework is intentionally composable.
 
-### Is it governing the docs system itself?
-Put it under `docs/`.
+---
 
-That is the repository documentation governance policy.
+# 14. Maintenance Rule
+
+The repository should be maintained so that:
+
+* no stale AI documents continue to describe superseded truth
+* no required files go missing silently
+* no module manifest violates the contract
+* no compiled context is built from invalid or contradictory inputs
+* no unresolved authority ambiguity remains
+
+---
+
+# 15. Final Governance Principle
+
+The framework is built on a simple principle:
+
+**canonical truth, structured machine state, and AI-operational guidance must reinforce one another without becoming interchangeable.**
+
+That is the governing doctrine for this repository.
+
